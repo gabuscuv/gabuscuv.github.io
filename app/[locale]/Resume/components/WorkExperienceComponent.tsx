@@ -22,7 +22,7 @@ export function WorkExperience(props: {
   const experience = selectExperience(props.workExperience, props.JobTypeEnum);
 
   return (
-    <ResumeSection title={getWorkEntriesHeader(t, experience)}>
+    <ResumeSection title={getWorkEntriesHeader(t, experience.summary)}>
       {experience.companies.map(company => (
         <article className="m-3" key={`${company.Title}-${company.Url}`}>
           <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
