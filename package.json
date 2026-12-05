@@ -59,7 +59,7 @@
     "esrun": "^3",
     "gray-matter": "^4",
     "gts": "^7",
-    "jsdom": "^30",
+    "jsdom": "^31",
     "remark": "^15",
     "remark-gfm": "^4",
     "remark-html": "^16",
