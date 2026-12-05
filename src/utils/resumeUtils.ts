@@ -16,14 +16,27 @@ import {MIN_JOB_SCORE} from '../data/resume/JobTypePoints';
 
 export type Locale = 'en' | 'es';
 
+interface SummaryType {
+  workTimeExperience: string;
+  counts: {
+    matching: {
+      companies: number;
+      positions: number;
+    };
+    displayed: {
+      companies: number;
+      positions: number;
+    };
+    total: {
+      companies: number;
+      positions: number;
+    };
+  };
+}
+
 export type ExperienceSelection = {
   companies: CompanyType[];
-  workTimeExperience: string;
-  matchingCompanyCount: number;
-  matchingPositionCount: number;
-  displayedPositionCount: number;
-  totalCompanyCount: number;
-  totalPositionCount: number;
+  summary: SummaryType;
 };
 
 export type ProjectSelection = {
@@ -54,9 +67,10 @@ export function getResumeFileName(locale: string, JobEnum: JobTypeEnum) {
 export function getWorkEntriesHeader(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   t: _Translator<Record<string, any>, 'CommonWords'>,
-  experience: ExperienceSelection,
+  summary: SummaryType,
 ): string {
-  return `${t('Work Experience')} (${experience.matchingCompanyCount} ${t('of')} ${experience.totalCompanyCount} ${t('Companies')} - ${experience.matchingPositionCount} ${t('of')} ${experience.totalPositionCount} ${t('JobPositions')}) - ${experience.workTimeExperience} ${t('years')}`;
+  const counts = summary.counts;
+  return `${t('Work Experience')} (${counts.displayed.companies} ${t('of')} ${counts.total.companies} ${t('Companies')} - ${counts.matching.positions} ${t('of')} ${counts.total.positions} ${t('JobPositions')}) - ${summary.workTimeExperience} ${t('years')}`;
 }
 
 export function getProjectEntriesHeader(
@@ -127,31 +141,41 @@ export function selectExperience(
     Jobs: jobs,
   }));
 
-  const matchingPositionCount = isAll
-    ? workExperience.reduce((total, company) => total + company.Jobs.length, 0)
-    : entries.reduce(
-        (total, entry) =>
-          total +
-          entry.company.Jobs.filter(
-            job => points(role, job) >= MIN_JOB_SCORE[role],
-          ).length,
-        0,
-      );
+  // Count actual matches, independently of forced ongoing positions.
+  const countPositions = (companies: CompanyType[]) =>
+    companies.reduce((total, company) => total + company.Jobs.length, 0);
+
+  const matchingCompanies = workExperience.filter(company =>
+    company.Jobs.some(job => points(role, job) >= MIN_JOB_SCORE[role]),
+  );
+
+  const matchingPositions = workExperience.reduce(
+    (total, company) =>
+      total +
+      company.Jobs.filter(job => points(role, job) >= MIN_JOB_SCORE[role])
+        .length,
+    0,
+  );
 
   return {
     companies,
-    workTimeExperience: getCurrentWorkTime(workExperience),
-    matchingCompanyCount: entries.length,
-    matchingPositionCount,
-    displayedPositionCount: companies.reduce(
-      (total, company) => total + company.Jobs.length,
-      0,
-    ),
-    totalCompanyCount: workExperience.length,
-    totalPositionCount: workExperience.reduce(
-      (total, company) => total + company.Jobs.length,
-      0,
-    ),
+    summary: {
+      workTimeExperience: getCurrentWorkTime(workExperience),
+      counts: {
+        matching: {
+          companies: isAll ? workExperience.length : matchingCompanies.length,
+          positions: isAll ? countPositions(workExperience) : matchingPositions,
+        },
+        displayed: {
+          companies: companies.length,
+          positions: countPositions(companies),
+        },
+        total: {
+          companies: workExperience.length,
+          positions: countPositions(workExperience),
+        },
+      },
+    },
   };
 }
 
@@ -170,50 +194,55 @@ export function selectJobs(
   maxJobsPerCompany = 2,
   maxBulletPoints = 3,
 ): JobsType[] {
-  const selectRelevantBullets = (job: JobsType): JobsType => ({
-    ...job,
-    BulletPoints: job.BulletPoints.map((bullet, index) => ({
+  const isAll = role === JobTypeEnum.All;
+
+  if (isAll) {
+    return jobs;
+  }
+
+  const scoredJobs = jobs.map((job, index) => {
+    const scoredBullets = job.BulletPoints.map((bullet, bulletIndex) => ({
       bullet,
-      index,
+      index: bulletIndex,
       score: pointsForBullet(role, bullet),
     }))
       .filter(({score}) => score > 0)
       .toSorted((a, b) => {
-        const scoreDifference = b.score - a.score;
+        const difference = b.score - a.score;
+        return difference !== 0 ? difference : a.index - b.index;
+      });
 
-        // Preserve original order for equal scores.
-        return scoreDifference !== 0 ? scoreDifference : a.index - b.index;
-      })
-      .slice(0, maxBulletPoints)
-      .map(({bullet}) => bullet),
+    const jobScore = points(role, job);
+
+    const relevantBullets = scoredBullets.slice(0, 3);
+
+    const bulletScore =
+      relevantBullets.length === 0
+        ? 0
+        : relevantBullets.reduce((sum, {score}) => sum + score, 0) /
+          relevantBullets.length;
+
+    return {
+      job,
+      index,
+      jobScore,
+      score: jobScore * 0.75 + bulletScore * 0.25,
+      scoredBullets,
+    };
   });
 
-  if (role === JobTypeEnum.All) {
-    return jobs;
+  const limit = Math.max(0, maxJobsPerCompany);
+
+  if (limit === 0) {
+    return [];
   }
 
-  return jobs
-    .map((job, index) => {
-      const jobScore = points(role, job);
+  const currentJob = scoredJobs.find(({job}) => job.EndDate === OnGoingValue);
 
-      const relevantBullets = job.BulletPoints.map(bullet =>
-        pointsForBullet(role, bullet),
-      )
-        .filter(score => score > 0)
-        .toSorted((a, b) => b - a);
-
-      const bulletScore =
-        relevantBullets.length === 0
-          ? 0
-          : relevantBullets.slice(0, 3).reduce((sum, score) => sum + score, 0) /
-            Math.min(relevantBullets.length, 3);
-
-      const score = jobScore * 0.75 + bulletScore * 0.25;
-
-      return {job, index, score, jobScore};
-    })
+  const rankedJobs = scoredJobs
     .filter(({jobScore}) => jobScore >= MIN_JOB_SCORE[role])
     .toSorted((a, b) => {
+      // Prefer exact role matches.
       const aExact = a.job.JobType === role;
       const bExact = b.job.JobType === role;
 
@@ -221,12 +250,86 @@ export function selectJobs(
         return aExact ? -1 : 1;
       }
 
-      const scoreDifference = b.score - a.score;
+      // Then rank by combined relevance.
+      const difference = b.score - a.score;
 
-      return scoreDifference !== 0 ? scoreDifference : a.index - b.index;
-    })
-    .slice(0, maxJobsPerCompany)
-    .map(({job}) => selectRelevantBullets(job));
+      return difference !== 0 ? difference : a.index - b.index;
+    });
+
+  const toSelectedJob = (
+    entry: (typeof scoredJobs)[number],
+    bulletLimit: number,
+    fallback = false,
+  ): JobsType => {
+    const bullets = entry.scoredBullets
+      .slice(0, bulletLimit)
+      .map(({bullet}) => bullet);
+
+    return {
+      ...entry.job,
+      BulletPoints:
+        bullets.length > 0
+          ? bullets
+          : fallback
+            ? entry.job.BulletPoints.slice(0, 1)
+            : [],
+    };
+  };
+
+  const selected: JobsType[] = [];
+
+  // Always reserve the first position for the ongoing job.
+  if (currentJob) {
+    const isRelevant = currentJob.jobScore >= MIN_JOB_SCORE[role];
+
+    selected.push(
+      toSelectedJob(currentJob, isRelevant ? maxBulletPoints : 1, true),
+    );
+  }
+
+  // Fill the remaining slots with relevant experience.
+  for (const entry of rankedJobs) {
+    if (entry.job.EndDate === OnGoingValue) {
+      continue;
+    }
+
+    if (selected.length >= limit) {
+      break;
+    }
+
+    selected.push(toSelectedJob(entry, maxBulletPoints));
+  }
+
+  return selected;
+}
+
+function pointsForBullet(role: JobTypeEnum, bullet: IExperienceBullet): number {
+  const weights = bulletCategoryWeights[role];
+
+  if (!weights) {
+    return 0;
+  }
+
+  const entries = Object.entries(bullet.categories) as [
+    BulletCategory,
+    number,
+  ][];
+
+  const totalWeight = entries.reduce(
+    (sum, [category]) => sum + (weights[category] ?? 0),
+    0,
+  );
+
+  if (totalWeight === 0) {
+    return 0;
+  }
+
+  return (
+    entries.reduce(
+      (sum, [category, strength]) => sum + strength * (weights[category] ?? 0),
+      0,
+    ) / totalWeight
+  );
 }
 
 export function selectProjects(
@@ -272,35 +375,6 @@ export function selectProjects(
     matchingProjectCount: matchingProjects.length,
     totalProjectCount: visibleProjects.length,
   };
-}
-
-function pointsForBullet(role: JobTypeEnum, bullet: IExperienceBullet): number {
-  const weights = bulletCategoryWeights[role];
-
-  if (!weights) {
-    return 0;
-  }
-
-  const entries = Object.entries(bullet.categories) as [
-    BulletCategory,
-    number,
-  ][];
-
-  const totalWeight = entries.reduce(
-    (sum, [category]) => sum + (weights[category] ?? 0),
-    0,
-  );
-
-  if (totalWeight === 0) {
-    return 0;
-  }
-
-  return (
-    entries.reduce(
-      (sum, [category, strength]) => sum + strength * (weights[category] ?? 0),
-      0,
-    ) / totalWeight
-  );
 }
 
 function sortProjectsChronologically(a: ProjectData, b: ProjectData): number {

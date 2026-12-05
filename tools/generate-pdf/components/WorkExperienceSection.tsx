@@ -2,7 +2,11 @@ import {Link, StyleSheet, Text, View} from '@react-pdf/renderer';
 import type {_Translator} from 'use-intl/core';
 import {JobTypeEnum, type JobsType} from '@/src/data/resume/types';
 import {techStack} from '@/src/data/techStack';
-import {getYearsMonthRange} from '@/src/utils/dates';
+import {
+  getYearLapse,
+  getYearsMonthRange,
+  OnGoingValue,
+} from '@/src/utils/dates';
 import {
   type ExperienceSelection,
   getWorkEntriesHeader,
@@ -103,11 +107,18 @@ export function WorkExperienceSection({
   // by selectExperience() before the data reaches this component.
   const companies = experience.companies;
   const ongoing = t('OnGoing');
+  const years = t('years');
+  const getDuration = (startDate: number, endDate: number) => (
+    <>
+      {getYearLapse(startDate, endDate !== OnGoingValue ? endDate : Date.now())}{' '}
+      {years}
+    </>
+  );
 
   return (
     <View>
       <Text style={styles.sectionTitle}>
-        {getWorkEntriesHeader(t, experience)} -{' '}
+        {getWorkEntriesHeader(t, experience.summary)} -{' '}
         <Link
           src={`https://gabuscuv.dev/${locale}/Resume`}
           style={styles.sectionLink}
@@ -140,6 +151,13 @@ export function WorkExperienceSection({
               company.EndDate,
               ongoing,
             )}
+
+            {
+              <>
+                {' · '}
+                {getDuration(company.StartDate, company.EndDate)}
+              </>
+            }
           </Text>
 
           {company.Jobs.map(job => (
@@ -148,6 +166,7 @@ export function WorkExperienceSection({
               job={job}
               locale={locale}
               ongoing={ongoing}
+              showDuration={company.Jobs.length > 1}
             />
           ))}
         </View>
@@ -160,18 +179,22 @@ function JobEntry({
   job,
   locale,
   ongoing,
+  showDuration,
 }: {
   job: JobsType;
   locale: Locale;
   ongoing: string;
+  showDuration: boolean;
 }) {
   return (
     <View style={styles.job} wrap>
       <Text style={styles.jobTitle}>{job.Title}</Text>
 
-      <Text style={styles.dates}>
-        {getYearsMonthRange(locale, job.StartDate, job.EndDate, ongoing)}
-      </Text>
+      {showDuration && (
+        <Text style={styles.dates}>
+          {getYearsMonthRange(locale, job.StartDate, job.EndDate, ongoing)}
+        </Text>
+      )}
 
       {job.Description && (
         <Text style={styles.description}>{job.Description}</Text>

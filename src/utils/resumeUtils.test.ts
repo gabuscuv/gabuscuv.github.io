@@ -471,19 +471,20 @@ describe('selectExperience', () => {
       makeCompany('Third', [makeJob({techStack: ['wordpress']})]),
     ];
 
-    const result = selectExperience(companies, JobTypeEnum.GameDev, 1, 1);
+    const result = selectExperience(companies, JobTypeEnum.GameDev, 1, 1)
+      .summary.counts;
 
-    expect(result.totalCompanyCount).toBe(3);
-    expect(result.totalPositionCount).toBe(5);
+    expect(result.total.companies).toBe(3);
+    expect(result.total.positions).toBe(5);
 
     // Two companies have at least one matching position.
-    expect(result.matchingCompanyCount).toBe(2);
+    expect(result.matching.companies).toBe(2);
 
     // All matching positions are counted, even if not displayed.
-    expect(result.matchingPositionCount).toBe(3);
+    expect(result.matching.positions).toBe(3);
 
     // Only one company and one job are displayed.
-    expect(result.displayedPositionCount).toBe(1);
+    expect(result.displayed.positions).toBe(1);
   });
 
   it('returns zero matching counters when no jobs match', () => {
@@ -492,22 +493,24 @@ describe('selectExperience', () => {
     ];
 
     const result = selectExperience(companies, JobTypeEnum.GameDev);
+    const counters = result.summary.counts;
 
-    expect(result.matchingCompanyCount).toBe(0);
-    expect(result.matchingPositionCount).toBe(0);
-    expect(result.displayedPositionCount).toBe(0);
+    expect(counters.matching.companies).toBe(0);
+    expect(counters.matching.positions).toBe(0);
+    expect(counters.displayed.positions).toBe(0);
     expect(result.companies).toEqual([]);
   });
 
   it('handles empty input', () => {
     const result = selectExperience([], JobTypeEnum.GameDev);
+    const counters = result.summary.counts;
 
     expect(result.companies).toEqual([]);
-    expect(result.matchingCompanyCount).toBe(0);
-    expect(result.matchingPositionCount).toBe(0);
-    expect(result.displayedPositionCount).toBe(0);
-    expect(result.totalCompanyCount).toBe(0);
-    expect(result.totalPositionCount).toBe(0);
+    expect(counters.matching.companies).toBe(0);
+    expect(counters.matching.positions).toBe(0);
+    expect(counters.displayed.positions).toBe(0);
+    expect(counters.total.companies).toBe(0);
+    expect(counters.total.positions).toBe(0);
   });
 });
 
