@@ -865,7 +865,7 @@ export async function ResumeContent(
       {
         Title: 'Microcontrollers, Virtual Pets & Interactive Devices',
         location: 'Cadiz GameDev MeetUp',
-        date: Date.parse('2025/08/05'),
+        date: Date.parse('2026/09/12'),
         translationKey: 'mcus',
       },
     ].map(talksTranslate),
