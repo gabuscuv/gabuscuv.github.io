@@ -1,11 +1,21 @@
 import {createTranslator} from 'use-intl/core';
 import {OnGoingValue} from '../../utils/dates';
-import {ResumeType, CompanyType, JobTypeEnum, BulletCategory} from './types';
+import {
+  ResumeType,
+  CompanyType,
+  JobTypeEnum,
+  BulletCategory,
+  TalksType,
+} from './types';
+import {Locale} from '@/src/utils/resumeUtils';
 
 export type ResumeTranslator = ReturnType<typeof createTranslator>;
 
-export async function ResumeContent(t: ResumeTranslator): Promise<ResumeType> {
-  const translate = (company: CompanyType) => ({
+export async function ResumeContent(
+  locale: Locale,
+  t: ResumeTranslator,
+): Promise<ResumeType> {
+  const jobTranslate = (company: CompanyType) => ({
     ...company,
     Jobs: company.Jobs.map(job => ({
       ...job,
@@ -15,6 +25,24 @@ export async function ResumeContent(t: ResumeTranslator): Promise<ResumeType> {
       })),
     })),
   });
+
+  const prefixTranslationKeyTalks = 'Talks.';
+  const prefixUrlTalks = `https://gabuscuv.dev/Presentations/${locale}/`;
+
+  const talksTranslate = (talk: TalksType) => ({
+    ...talk,
+    Title:
+      t.has && t.has(`${prefixTranslationKeyTalks}${talk.translationKey}.title`)
+        ? t(`${prefixTranslationKeyTalks}${talk.translationKey}.title`)
+        : talk.Title,
+    description:
+      t.has &&
+      t.has(`${prefixTranslationKeyTalks}${talk.translationKey}.description`)
+        ? t(`${prefixTranslationKeyTalks}${talk.translationKey}.description`)
+        : talk.description,
+    url: `${prefixUrlTalks}${talk.translationKey}`,
+  });
+
   // const t = useTranslations('Resume'); // for preview with i18n-ally
   return {
     Jobs: [
@@ -747,7 +775,7 @@ export async function ResumeContent(t: ResumeTranslator): Promise<ResumeType> {
         typeOfHire: 'full',
         typeOfPresence: 'On-site',
       },
-    ].map(translate),
+    ].map(jobTranslate),
     Education: [
       {
         Title: t('Education.DAM.Title'),
@@ -778,6 +806,7 @@ export async function ResumeContent(t: ResumeTranslator): Promise<ResumeType> {
         Title: 'Unreal Engine C++ Developer: Learn C++ and Make Video Games',
         type: 'gamedev',
         IssuerOrg: 'Udemy',
+        url: 'https://www.udemy.com/certificate/UC-OHE75YJE/',
         date: Date.parse('2019/05/01'),
       },
       {
@@ -785,12 +814,14 @@ export async function ResumeContent(t: ResumeTranslator): Promise<ResumeType> {
           'CCNA Discovery 2 : Working at a Small-to-Medium Business or ISP',
         type: 'network',
         IssuerOrg: 'Cisco',
+        url: 'https://gabuscuv.dev/img/certificates/CCNA2.jpg',
         date: Date.parse('2013/06/01'),
       },
       {
         Title: 'Adobe Photoshop CS3 Course',
         type: 'design',
         IssuerOrg: 'Grupo System',
+        url: 'https://gabuscuv.dev/img/certificates/Photoshop.jpg',
         date: Date.parse('2013/06/01'),
       },
       {
@@ -823,12 +854,20 @@ export async function ResumeContent(t: ResumeTranslator): Promise<ResumeType> {
         Title: 'Domestic Motion Capture',
         location: 'Cadiz GameDev MeetUp',
         date: Date.parse('2023/12/15'),
+        translationKey: 'dmc',
       },
       {
         Title: 'Audio Design through Audio Frameworks',
         location: 'Cadiz GameDev MeetUp',
         date: Date.parse('2025/08/05'),
+        translationKey: 'audio',
       },
-    ],
+      {
+        Title: 'Microcontrollers, Virtual Pets & Interactive Devices',
+        location: 'Cadiz GameDev MeetUp',
+        date: Date.parse('2026/09/12'),
+        translationKey: 'mcus',
+      },
+    ].map(talksTranslate),
   };
 }

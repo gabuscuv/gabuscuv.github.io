@@ -1,5 +1,5 @@
 import {ResumeType} from '@/src/data/resume/types';
-import {View, Text} from '@react-pdf/renderer';
+import {View, Text, Link} from '@react-pdf/renderer';
 import {styles} from '../../commonStyle';
 import {getFormatYear} from '@/src/utils/dates';
 
@@ -18,7 +18,13 @@ export function CertificateSection({
           style={styles.educationItem}
           wrap={false}
         >
-          <Text style={styles.itemTitle}>{item.Title}</Text>
+          {item.url ? (
+            <Link src={item.url} style={styles.itemTitle}>
+              {item.Title}
+            </Link>
+          ) : (
+            <Text style={styles.itemTitle}>{item.Title}</Text>
+          )}
 
           <Text style={styles.itemSubtitle}>
             {item.IssuerOrg} · {item.type}

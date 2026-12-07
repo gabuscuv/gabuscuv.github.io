@@ -94,7 +94,7 @@ async function generateResume(
     messages: messages.Resume,
   });
 
-  const resume = await ResumeContent(tResume);
+  const resume = await ResumeContent(locale, tResume);
 
   const projects = await GetProjects(await GetterProjects(locale, messages));
 

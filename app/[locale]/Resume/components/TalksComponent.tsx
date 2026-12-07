@@ -1,12 +1,13 @@
 'use client';
 import {useTranslations} from 'next-intl';
-import {JobTypeEnum} from '@/src/data/resume/types';
+import {JobTypeEnum, TalksType} from '@/src/data/resume/types';
 import {ReactNode} from 'react';
 import {ResumeSection} from './layout/ResumeSection';
+import {TitleHeader} from './TitleHeaderComponent';
 
 export function Talks(props: {
   JobTypeEnum: JobTypeEnum;
-  talks: Array<{Title: string; location: string; date: number}>;
+  talks: Array<TalksType>;
 }): ReactNode {
   const t = useTranslations('CommonWords');
 
@@ -20,16 +21,16 @@ export function Talks(props: {
       {talks.map(talk => (
         <article className="m-3" key={`${talk.Title}-${talk.location}`}>
           <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
-            <h3 className="text-xl font-semibold">{talk.Title}</h3>
+            <TitleHeader Title={talk.Title} url={talk.url} />
 
             <p className="text-sm text-gray-500 dark:text-gray-400 md:text-right">
               {talk.location}
             </p>
           </div>
-
           <p className="text-sm text-gray-500 dark:text-gray-400">
             {new Date(talk.date).getFullYear()}
           </p>
+          <p>{talk.description}</p>
         </article>
       ))}
     </ResumeSection>

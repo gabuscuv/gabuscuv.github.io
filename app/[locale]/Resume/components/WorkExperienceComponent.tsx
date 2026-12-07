@@ -12,6 +12,7 @@ import {
   OnGoingValue,
 } from '@/src/utils/dates';
 import {getWorkEntriesHeader, selectExperience} from '@/src/utils/resumeUtils';
+import {TitleHeader} from './TitleHeaderComponent';
 
 export function WorkExperience(props: {
   locale: string;
@@ -26,20 +27,7 @@ export function WorkExperience(props: {
       {experience.companies.map(company => (
         <article className="m-3" key={`${company.Title}-${company.Url}`}>
           <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
-            <h3 className="text-xl font-semibold">
-              {company.Url ? (
-                <a
-                  href={company.Url}
-                  className="hover:underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {company.Title}
-                </a>
-              ) : (
-                company.Title
-              )}
-            </h3>
+            <TitleHeader Title={company.Title} url={company.Url} />
 
             <p className="text-sm text-gray-500 dark:text-gray-400 md:text-right">
               {company.Location}
@@ -108,7 +96,28 @@ function JobsItems(props: {
               ))}
             </ul>
           )}
-
+          {job.multimediaContent && job.multimediaContent.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {job.multimediaContent.map((item, index) => (
+                <li key={`${index}-${item.text}`}>
+                  {item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary transition-colors"
+                    >
+                      {item.text}
+                    </a>
+                  ) : (
+                    <span className="text-gray-600 dark:text-gray-400">
+                      • {item.text}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
           {job.techStack.length > 0 && (
             <ul className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
               {job.techStack.map(tech => (

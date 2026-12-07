@@ -218,6 +218,20 @@
         }
       }
     },
+    "Talks": {
+      "audio": {
+        "title": "Diseño de Audio mediante Middleware de Audio",
+        "description": "Charla técnica sobre la integración de middleware de audio en los flujos de trabajo de desarrollo de videojuegos, abordando FMOD y Wwise, la integración con motores gráficos, los parámetros en tiempo de ejecución, los efectos, la localización de audio y las buenas prácticas para implementar soluciones mantenibles en Unreal Engine, Unity y Godot."
+      },
+      "dmc": {
+        "title": "Captura de Movimiento Doméstica",
+        "description": "Charla técnica sobre soluciones accesibles de captura de movimiento para uso doméstico, comparando el seguimiento 6DoF, los rastreadores basados en IMU y los enfoques mediante visión artificial. Se abordaron las distintas opciones de hardware, las limitaciones del seguimiento, los protocolos de transmisión de datos en tiempo real como OSC y VMC, y su integración con Unreal Engine y Unity."
+      },
+      "mcus": {
+        "title": "Microcontroladores, Mascotas Virtuales y Dispositivos Interactivos",
+        "description": "Charla técnica introductoria sobre microcontroladores a través de las posibilidades de desarrollo de mascotas virtuales inspiradas en los Tamagotchi y dispositivos interactivos. Se exploraron arquitecturas de microcontroladores, capacidades de hardware, lenguajes de programación y bibliotecas gráficas, junto con diferentes enfoques de diseño de videojuegos para sistemas independientes, dispositivos complementarios y accesorios. Se abordaron sistemas en tiempo real, hardware de pantalla y audio, protocolos de conectividad y casos prácticos de uso relacionados con el juego cooperativo, accesorios musicales y controladores personalizados."
+      }
+    },
     "QuestionModal": {
       "Roles": {
         "all": "Todos",
