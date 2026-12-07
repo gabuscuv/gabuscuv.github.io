@@ -218,6 +218,20 @@
         }
       }
     },
+    "Talks": {
+      "audio": {
+        "title": "Audio Design Using Audio Middleware",
+        "description": "Technical talk on integrating audio middleware into game development workflows, covering FMOD and Wwise, engine integration, runtime parameters, effects, audio localisation and maintainable implementation practices across Unreal Engine, Unity and Godot."
+      },
+      "dmc": {
+        "title": "Domestic Motion Capture",
+        "description": "Technical talk exploring accessible motion-capture solutions for home use, comparing 6DoF tracking, IMU-based trackers and computer-vision approaches. Covered hardware options, tracking limitations, real-time data protocols such as OSC and VMC, and integration with Unreal Engine and Unity."
+      },
+      "mcus": {
+        "title": "Microcontrollers, Virtual Pets & Interactive Devices",
+        "description": "Technical talk introducing microcontrollers through the development possibilities of Tamagotchi-inspired virtual pets and interactive devices. Explored microcontroller architectures, hardware capabilities, programming languages and graphics libraries, alongside game design approaches for standalone games, companion devices and accessories. Covered real-time systems, display and audio hardware, connectivity protocols, and practical use cases involving cooperative gameplay, rhythm accessories and custom controllers."
+      }
+    },
     "QuestionModal": {
       "Roles": {
         "all": "All",
