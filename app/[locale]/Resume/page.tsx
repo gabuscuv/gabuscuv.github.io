@@ -16,7 +16,7 @@ export default async function Resume({params}): Awaited<ReactNode> {
   setRequestLocale(locale);
   const messages = await getMessages(locale);
   const t = await getTranslations('Resume');
-  const resume = await ResumeContent(t);
+  const resume = await ResumeContent(locale, t);
 
   return (
     <>

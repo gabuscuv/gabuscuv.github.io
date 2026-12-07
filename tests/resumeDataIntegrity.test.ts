@@ -14,7 +14,7 @@ describe('Resume data integrity', () => {
     // This allows us to test the data without loading locale files.
     const translator = ((key: string) => key) as ResumeTranslator;
 
-    resume = await ResumeContent(translator);
+    resume = await ResumeContent('en', translator);
   });
 
   describe('Company data', () => {

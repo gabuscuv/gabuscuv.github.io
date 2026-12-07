@@ -83,11 +83,15 @@ export type CertificateType = {
   Title: string;
   type: CertificateEnumType;
   IssuerOrg: string;
+  url?: string;
   date: number;
 };
 
 export type TalksType = {
   Title: string;
+  translationKey: string;
+  description?: string;
+  url?: string;
   location: string;
   date: number;
 };

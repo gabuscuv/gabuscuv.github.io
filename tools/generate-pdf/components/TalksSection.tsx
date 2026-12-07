@@ -1,9 +1,9 @@
-import {ResumeType} from '@/src/data/resume/types';
-import {View, Text} from '@react-pdf/renderer';
+import {TalksType} from '@/src/data/resume/types';
+import {View, Text, Link} from '@react-pdf/renderer';
 import {styles} from '../../commonStyle';
 import {getFormatYear} from '@/src/utils/dates';
 
-export function TalksSection({items}: {items: ResumeType['Talks']}) {
+export function TalksSection({items}: {items: Array<TalksType>}) {
   return (
     <View>
       <Text style={styles.sectionTitle}>Talks & Presentations</Text>
@@ -14,11 +14,23 @@ export function TalksSection({items}: {items: ResumeType['Talks']}) {
           style={styles.educationItem}
           wrap={false}
         >
-          <Text style={styles.itemTitle}>{item.Title}</Text>
-
-          <Text style={styles.itemSubtitle}>
-            {item.location} · {getFormatYear(item.date, 'en', 'Present')}
-          </Text>
+          <View>
+            {item.url ? (
+              <Link src={item.url} style={styles.itemTitle}>
+                {item.Title}
+              </Link>
+            ) : (
+              <Text style={styles.itemTitle}>{item.Title}</Text>
+            )}
+            <Text style={styles.itemSubtitle}>
+              {item.location} · {getFormatYear(item.date, 'en', 'Present')}
+            </Text>
+          </View>
+          <View>
+            {item.description && (
+              <Text style={styles.summary}>{item.description}</Text>
+            )}
+          </View>
         </View>
       ))}
     </View>
