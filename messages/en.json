@@ -236,7 +236,7 @@
       },
       "mcus": {
         "title": "Microcontrollers, Virtual Pets & Interactive Devices",
-        "description": "Technical talk introducing microcontrollers through the development possibilities of Tamagotchi-inspired virtual pets and interactive devices. Explored microcontroller architectures, hardware capabilities, programming languages and graphics libraries, alongside game design approaches for standalone games, companion devices and accessories. Covered real-time systems, display and audio hardware, connectivity protocols, and practical use cases involving cooperative gameplay, rhythm accessories and custom controllers."
+        "description": "Technical talk introducing microcontrollers through the development of Tamagotchi-inspired virtual pets and interactive devices, exploring hardware architectures, programming languages, graphics libraries and game design approaches. Covered real-time systems, display and audio hardware, connectivity protocols, and applications ranging from standalone games to cooperative gameplay, rhythm accessories and custom controllers."
       }
     },
     "QuestionModal": {

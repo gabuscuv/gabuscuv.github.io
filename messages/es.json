@@ -152,7 +152,7 @@
             "businessMonitoringAndAlerting": "Monitorización y alertas de negocio: Desarrollo de servicios en segundo plano y procesos residentes modulares para supervisar procesos de negocio y gestionar alertas.",
             "azureDevelopment": "Microsoft Azure: Desarrollo de aplicaciones y servicios para la plataforma Azure.",
             "salesReportingAndVisualization": "Informes y visualización de datos: Desarrollo de herramientas web para visualizar estadísticas de ventas mediante ASP.NET clásico, JavaScript nativo y gráficos interactivos.",
-            "developerToolingAndCodeGeneration": "- Herramientas de desarrollo: Gestión de paquetes mediante NuGet y generación automatizada de código mediante plantillas T4."
+            "developerToolingAndCodeGeneration": "Herramientas de desarrollo: Gestión de paquetes mediante NuGet y generación automatizada de código mediante plantillas T4."
           }
         }
       },
@@ -236,7 +236,7 @@
       },
       "mcus": {
         "title": "Microcontroladores, Mascotas Virtuales y Dispositivos Interactivos",
-        "description": "Charla técnica introductoria sobre microcontroladores a través de las posibilidades de desarrollo de mascotas virtuales inspiradas en los Tamagotchi y dispositivos interactivos. Se exploraron arquitecturas de microcontroladores, capacidades de hardware, lenguajes de programación y bibliotecas gráficas, junto con diferentes enfoques de diseño de videojuegos para sistemas independientes, dispositivos complementarios y accesorios. Se abordaron sistemas en tiempo real, hardware de pantalla y audio, protocolos de conectividad y casos prácticos de uso relacionados con el juego cooperativo, accesorios musicales y controladores personalizados."
+        "description": "Charla técnica sobre el desarrollo de mascotas virtuales inspiradas en Tamagotchi y dispositivos interactivos mediante microcontroladores. Exploró arquitecturas de hardware, lenguajes de programación, bibliotecas gráficas y conceptos de diseño de videojuegos. Abordó sistemas de tiempo real, pantallas, audio, protocolos de conectividad y aplicaciones como juegos independientes, experiencias cooperativas, accesorios musicales y controladores personalizados."
       }
     },
     "QuestionModal": {
