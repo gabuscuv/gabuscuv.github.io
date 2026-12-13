@@ -102,8 +102,7 @@ export function ResumePdf({
   const moreInfoLink = (str: string, url: string) => {
     return (
       <>
-        {str}
-        <Link src={url}>{t('MoreInfo')}</Link>
+        {str} - <Link src={url}>{t('MoreInfo')}</Link>
       </>
     );
   };

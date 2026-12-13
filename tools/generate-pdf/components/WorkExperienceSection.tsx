@@ -68,13 +68,13 @@ const styles = StyleSheet.create({
     marginBottom: 1,
   },
   description: {
-    lineHeight: 1,
+    lineHeight: 0,
     marginBottom: 2,
   },
   bullet: {
     marginLeft: 10,
-    marginBottom: 0,
-    lineHeight: 1,
+    marginBottom: 3,
+    lineHeight: 0,
   },
   technologies: {
     fontSize: 8,

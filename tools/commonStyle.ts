@@ -16,12 +16,12 @@ export const styles = StyleSheet.create({
   summary: {
     fontSize: 9,
     lineHeight: 1.5,
-    marginBottom: 12,
+    marginBottom: 7,
   },
   sectionTitle: {
-    fontSize: 12,
+    fontSize: 10,
     fontFamily: 'Helvetica-Bold',
-    marginBottom: 12,
+    marginBottom: 8,
     paddingBottom: 5,
     borderBottomWidth: 1,
     borderBottomColor: '#aab0b8',
