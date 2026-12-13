@@ -4,6 +4,7 @@ import {techStack} from '@/src/data/techStack';
 import {CommonSection} from './layout/CommonBox';
 import {ReactElement} from 'react';
 import {ItemHeader} from './layout/ItemHeader';
+import {styles as commonStyle} from '../../commonStyle';
 
 type ProjectSectionProps = {
   title: ReactElement | string;
@@ -13,40 +14,8 @@ type ProjectSectionProps = {
 };
 
 const styles = StyleSheet.create({
-  sectionTitle: {
-    fontSize: 12,
-    fontFamily: 'Helvetica-Bold',
-    marginBottom: 12,
-    paddingBottom: 5,
-    borderBottomWidth: 1,
-    borderBottomColor: '#aab0b8',
-  },
-  sectionLink: {
-    fontSize: 8,
-    color: '#334fc5',
-    textDecoration: 'none',
-  },
-  section: {
-    marginBottom: 8,
-  },
   project: {
     marginBottom: 6,
-  },
-  heading: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 1,
-  },
-  title: {
-    fontSize: 10,
-    fontFamily: 'Helvetica-Bold',
-    flexGrow: 1,
-  },
-  year: {
-    fontSize: 8,
-    color: '#646b75',
-    marginLeft: 8,
   },
   summary: {
     fontSize: 9,
@@ -66,9 +35,9 @@ export function ProjectSection({title, projects}: ProjectSectionProps) {
     <CommonSection title={title}>
       {projects.projects.map(item => (
         <View key={item.id} style={styles.project} wrap={false}>
-          <View style={styles.heading}>
+          <View style={commonStyle.heading}>
             <ItemHeader title={item.name} url={item.url} />
-            <Text style={styles.year}>{item.year}</Text>
+            <Text style={commonStyle.year}>{item.year}</Text>
           </View>
 
           {item.summary && <Text style={styles.summary}>{item.summary}</Text>}

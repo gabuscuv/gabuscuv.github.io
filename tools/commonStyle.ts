@@ -41,13 +41,9 @@ export const styles = StyleSheet.create({
     marginBottom: 2,
   },
   technologies: {
-    fontSize: 8,
-    color: '#59616d',
+    fontSize: 7,
+    color: '#777777',
     marginTop: 2,
-    lineHeight: 1.2,
-  },
-  educationItem: {
-    marginBottom: 6,
   },
   itemHeading: {
     flexDirection: 'row',
@@ -67,5 +63,44 @@ export const styles = StyleSheet.create({
     fontSize: 9,
     lineHeight: 1.2,
     marginTop: 2,
+  },
+  heading: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 1,
+  },
+  year: {
+    fontSize: 8,
+    color: '#646b75',
+    marginLeft: 8,
+  },
+  educationItem: {
+    marginBottom: 6,
+    flexDirection: 'column',
+    gap: 2,
+  },
+
+  educationHeading: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: 8,
+  },
+
+  educationTitle: {
+    flexGrow: 1,
+    flexShrink: 1,
+  },
+
+  educationInstitution: {
+    fontSize: 8,
+    color: '#666666',
+    textAlign: 'left',
+  },
+
+  educationFramework: {
+    fontSize: 7,
+    color: '#777777',
   },
 });
