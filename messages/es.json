@@ -100,10 +100,16 @@
   "Resume": {
     "Education": {
       "DAM": {
-        "Title": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma"
+        "Title": "Desarrollo de Aplicaciones Multiplataforma",
+        "Description" : "Titulación de Formación Profesional de Grado Superior en Desarrollo de Aplicaciones Multiplataforma, con formación en diseño de aplicaciones, programación, bases de datos y despliegue de software en múltiples plataformas."
       },
       "SMR": {
-        "Title": "Técnico en Sistemas Microinformáticos y Redes"
+        "Title": "Sistemas Microinformáticos y Redes",
+        "Description": "Titulación de Formación Profesional de Grado Medio en Sistemas Microinformáticos y Redes, con formación en sistemas informáticos, sistemas operativos, redes, mantenimiento de hardware e infraestructuras informáticas."
+      },
+      "Titles": {
+        "HND": "Técnico Superior",
+        "VET": "Tecnico"
       }
     },
     "Locations": {

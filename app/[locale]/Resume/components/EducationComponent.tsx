@@ -17,7 +17,10 @@ export function Education(props: {
       {props.Education.map(item => (
         <article className="m-3" key={`${item.Title}-${item.IssuerOrg}`}>
           <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
-            <TitleHeader Title={item.Title} url={item.Url} />
+            <TitleHeader
+              Title={item.educationType + ': ' + item.Title}
+              url={item.Url}
+            />
 
             <p className="text-sm text-gray-500 dark:text-gray-400 md:text-right">
               {item.IssuerOrg}
@@ -37,6 +40,8 @@ export function Education(props: {
             )}{' '}
             {t('years')})
           </p>
+
+          {item.Description}
 
           {props.locale !== 'es' && item.originalTitle && (
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">

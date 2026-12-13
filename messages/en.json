@@ -100,10 +100,16 @@
   "Resume": {
     "Education": {
       "DAM": {
-        "Title": "Multi-platform Applications Development"
+        "Title": "Multi-platform Applications Development",
+        "Description":"Higher vocational qualification in software development, covering application design, programming, databases and software deployment across multiple platforms."
       },
       "SMR": {
-        "Title": "Information Technology Technican"
+        "Title": "Microcomputer Systems and Networks",
+        "Description" : "Vocational qualification covering computer systems, operating systems, networking, hardware maintenance and IT infrastructure."
+      },
+      "Titles": {
+        "HND": "Higher National Diploma",
+        "VET": "Vocational Education and Training Diploma"
       }
     },
     "Locations": {

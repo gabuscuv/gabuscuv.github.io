@@ -22,14 +22,19 @@ export function EducationSection({
           style={styles.educationItem}
           wrap={false}
         >
-          <ItemHeader title={item.Title} url={item.Url} />
+          <ItemHeader
+            title={item.educationType + ': ' + item.Title}
+            url={item.Url}
+          />
           <Text style={styles.itemSubtitle}>
             {item.IssuerOrg}
             {item.Location ? ` · ${item.Location}` : ''}
           </Text>
 
-          {item.originalTitle && (
-            <Text style={styles.itemDescription}>{item.originalTitle}</Text>
+          {locale !== 'es' && item.originalTitle && (
+            <Text style={styles.itemDescription}>
+              Original Name (Spanish):{item.originalTitle}
+            </Text>
           )}
 
           {item.EFramework && (
