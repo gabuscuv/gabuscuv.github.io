@@ -8,6 +8,7 @@ import {
   selectCertificates,
   selectExperience,
   selectProjects,
+  selectTalks,
 } from '@/src/utils/resumeUtils';
 import {ResumePdf} from './generate-pdf/ResumePdf';
 import {ResumeContent} from '@/src/data/resume/Resume';
@@ -119,7 +120,7 @@ async function generateResume(
       certificates={selectCertificates(resume.Certificate, role)}
       experience={selectExperience(resume.Jobs, role)}
       education={resume.Education}
-      talks={resume.Talks}
+      talks={selectTalks(resume.Talks, role)}
       summary={
         summaries[role] && summaries[role][locale]
           ? summaries[role][locale]
