@@ -55,6 +55,7 @@ export const techStack: Record<
   dds: {fullName: 'DDS', category: 'library'},
   gst: {fullName: 'GStreamer', category: 'library'},
   rhel: {fullName: 'Red Hat Enterprise Linux', category: 'OS'},
+  legacy: {fullName: '', category: ''},
 };
 
 export type TechStackKey = keyof typeof techStack;
