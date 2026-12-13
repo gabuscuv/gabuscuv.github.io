@@ -5,6 +5,7 @@ import {
   IExperienceBullet,
   JobTypeEnum,
   type JobsType,
+  TalksType,
 } from '../data/resume/types';
 import {points} from '@/src/utils/points';
 import {getYearLapse, OnGoingValue} from '@/src/utils/dates';
@@ -87,6 +88,17 @@ export function sortJobsChronologically(a: JobsType, b: JobsType): number {
   const endB = b.EndDate === OnGoingValue ? Infinity : b.EndDate;
 
   return endB - endA;
+}
+
+export function selectTalks(
+  talks: TalksType[],
+  role: JobTypeEnum,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  maxTalks = 3,
+) {
+  return talks
+    .sort((a, b) => b.date - a.date || a.Title.localeCompare(b.Title))
+    .slice(0, role !== JobTypeEnum.All ? maxTalks : undefined);
 }
 
 /**
@@ -354,7 +366,7 @@ export function selectProjects(
 
   const matchingProjects =
     role === JobTypeEnum.All
-      ? visibleProjects
+      ? visibleProjects.filter(e => e.projecttype !== 'Game')
       : visibleProjects
           .map(project => ({
             project,

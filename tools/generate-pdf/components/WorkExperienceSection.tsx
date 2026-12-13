@@ -1,23 +1,22 @@
 import {Link, StyleSheet, Text, View} from '@react-pdf/renderer';
 import type {_Translator} from 'use-intl/core';
-import {JobTypeEnum, type JobsType} from '@/src/data/resume/types';
+import {type JobsType} from '@/src/data/resume/types';
 import {techStack} from '@/src/data/techStack';
 import {
   getYearLapse,
   getYearsMonthRange,
   OnGoingValue,
 } from '@/src/utils/dates';
-import {
-  type ExperienceSelection,
-  getWorkEntriesHeader,
-  Locale,
-} from '@/src/utils/resumeUtils';
+import {type ExperienceSelection, Locale} from '@/src/utils/resumeUtils';
+import {CommonSection} from './layout/CommonBox';
+import {ReactElement} from 'react';
+import {ItemHeader} from './layout/ItemHeader';
 
 type WorkExperienceSectionProps = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   t: _Translator<Record<string, any>>;
   locale: Locale;
-  role: JobTypeEnum;
+  title: ReactElement;
   experience: ExperienceSelection;
 };
 
@@ -69,13 +68,13 @@ const styles = StyleSheet.create({
     marginBottom: 1,
   },
   description: {
-    lineHeight: 1,
+    lineHeight: 0,
     marginBottom: 2,
   },
   bullet: {
     marginLeft: 10,
-    marginBottom: 0,
-    lineHeight: 1,
+    marginBottom: 3,
+    lineHeight: 0,
   },
   technologies: {
     fontSize: 8,
@@ -101,6 +100,7 @@ const styles = StyleSheet.create({
 export function WorkExperienceSection({
   t,
   locale,
+  title,
   experience,
 }: WorkExperienceSectionProps) {
   // Selection, filtering, ranking and position limits are handled
@@ -116,62 +116,37 @@ export function WorkExperienceSection({
   );
 
   return (
-    <View>
-      <Text style={styles.sectionTitle}>
-        {getWorkEntriesHeader(t, experience.summary)} -{' '}
-        <Link
-          src={`https://gabuscuv.dev/${locale}/Resume`}
-          style={styles.sectionLink}
-        >
-          More Information
-        </Link>
-      </Text>
-
-      {companies.map(company => (
-        <View
-          key={`${company.Title}-${company.StartDate}`}
-          style={styles.company}
-        >
+    <CommonSection title={title}>
+      {companies.map(item => (
+        <View key={`${item.Title}-${item.StartDate}`} style={styles.company}>
           <View style={styles.companyHeading}>
-            {company.Url ? (
-              <Link src={company.Url} style={styles.companyName}>
-                {company.Title}
-              </Link>
-            ) : (
-              <Text style={styles.companyName}>{company.Title}</Text>
-            )}
-
-            <Text style={styles.location}>{company.Location}</Text>
+            <ItemHeader title={item.Title} url={item.Url} />
+            <Text style={styles.location}>{item.Location}</Text>
           </View>
 
           <Text style={styles.dates}>
-            {getYearsMonthRange(
-              locale,
-              company.StartDate,
-              company.EndDate,
-              ongoing,
-            )}
+            {getYearsMonthRange(locale, item.StartDate, item.EndDate, ongoing)}
 
             {
               <>
                 {' · '}
-                {getDuration(company.StartDate, company.EndDate)}
+                {getDuration(item.StartDate, item.EndDate)}
               </>
             }
           </Text>
 
-          {company.Jobs.map(job => (
+          {item.Jobs.map(job => (
             <JobEntry
               key={`${job.Title}-${job.StartDate}`}
               job={job}
               locale={locale}
               ongoing={ongoing}
-              showDuration={company.Jobs.length > 1}
+              showDuration={item.Jobs.length > 1}
             />
           ))}
         </View>
       ))}
-    </View>
+    </CommonSection>
   );
 }
 

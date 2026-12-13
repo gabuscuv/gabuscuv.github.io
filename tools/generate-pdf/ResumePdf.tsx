@@ -14,7 +14,12 @@ import {
   TalksType,
 } from '@/src/data/resume/types';
 
-import {ExperienceSelection, ProjectSelection} from '@/src/utils/resumeUtils';
+import {
+  ExperienceSelection,
+  getProjectEntriesHeader,
+  getWorkEntriesHeader,
+  ProjectSelection,
+} from '@/src/utils/resumeUtils';
 import {_Translator} from 'use-intl/core';
 import {social} from '@/src/data/about/arrayRRSS';
 import {ProjectSection} from './components/ProjectSection';
@@ -94,6 +99,13 @@ export function ResumePdf({
   certificates,
   summary,
 }: ResumePdfProps) {
+  const moreInfoLink = (str: string, url: string) => {
+    return (
+      <>
+        {str} - <Link src={url}>{t('MoreInfo')}</Link>
+      </>
+    );
+  };
   return (
     <Document
       title={`${name} - ${JobTypeEnum[role]} CV`}
@@ -110,19 +122,40 @@ export function ResumePdf({
           ))}
         </View>
         <Text style={styles.summary}>{summary}</Text>
+
         {experience.companies.length > 0 && (
           <WorkExperienceSection
             t={t}
             locale={locale}
-            role={role}
+            title={moreInfoLink(
+              getWorkEntriesHeader(t, experience.summary),
+              `https://gabuscuv.dev/${locale}/Resume`,
+            )}
             experience={experience}
           />
         )}
-        <ProjectSection t={t} locale={locale} projects={projects} />
-        {education.length > 0 && <EducationSection items={education} />}
-        {certificates.length > 0 && <CertificateSection items={certificates} />}
 
-        {talks.length > 0 && <TalksSection items={talks} />}
+        <ProjectSection
+          title={moreInfoLink(
+            getProjectEntriesHeader(t, projects),
+            `https://gabuscuv.dev/${locale}/Projects`,
+          )}
+          projects={projects}
+        />
+
+        {education.length > 0 && (
+          <EducationSection
+            locale={locale}
+            title={t('Education')}
+            items={education}
+          />
+        )}
+
+        {certificates.length > 0 && (
+          <CertificateSection title={t('Certificates')} items={certificates} />
+        )}
+
+        {talks.length > 0 && <TalksSection title={t('Talks')} items={talks} />}
       </Page>
     </Document>
   );

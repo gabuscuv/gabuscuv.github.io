@@ -21,6 +21,10 @@ export function points(
 
   const technologies = item.techStack;
 
+  if (technologies.includes('legacy')) {
+    return -999;
+  }
+
   const technologyScore = [...new Set(technologies)].reduce(
     (total, technology) => total + (weights[technology] ?? 0),
     0,

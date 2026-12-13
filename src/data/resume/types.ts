@@ -75,6 +75,8 @@ export class CompanyType extends CommonMinimumWithLocation {
 export class EducationType extends CommonMinimumWithLocation {
   IssuerOrg = '';
   EFramework = '';
+  educationType = '';
+  Description = '';
   originalTitle = '';
   techStack: Array<string> = [];
 }

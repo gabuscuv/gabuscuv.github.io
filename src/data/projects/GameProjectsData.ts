@@ -179,7 +179,7 @@ Good luck finding a benevolent ending ;)
     new GameProjectsType(
       'project-2',
       'Kübler',
-      ['love2d', 'lua'],
+      ['love2d', 'lua', 'legacy'],
       2020,
       '/img/projects/project-2-icon.png',
       'Spain Game Jam II',
@@ -223,7 +223,7 @@ Good luck finding a benevolent ending ;)
     new GameProjectsType(
       'project-3',
       'TestingGround++',
-      ['unreal', 'cpp'],
+      ['unreal', 'cpp', 'legacy'],
       2019,
       '/img/projects/project-3-icon.png',
       t('TestingGround.description'),
@@ -276,7 +276,7 @@ Good luck finding a benevolent ending ;)
     new GameProjectsType(
       'project-4',
       '_4thof4th',
-      ['monogame', 'csharp'],
+      ['monogame', 'csharp', 'legacy'],
       2017,
       '/img/projects/project-4-icon.png',
       'An end-of-degree 2D Game Engine',

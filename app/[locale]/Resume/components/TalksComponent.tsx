@@ -3,18 +3,15 @@ import {useTranslations} from 'next-intl';
 import {JobTypeEnum, TalksType} from '@/src/data/resume/types';
 import {ReactNode} from 'react';
 import {ResumeSection} from './layout/ResumeSection';
-import {TitleHeader} from './TitleHeaderComponent';
+import {TitleHeader} from './layout/TitleHeaderComponent';
+import {selectTalks} from '@/src/utils/resumeUtils';
 
 export function Talks(props: {
   JobTypeEnum: JobTypeEnum;
   talks: Array<TalksType>;
 }): ReactNode {
   const t = useTranslations('CommonWords');
-
-  const talks = props.talks.slice(
-    0,
-    props.JobTypeEnum !== JobTypeEnum.All ? 3 : undefined,
-  );
+  const talks = selectTalks(props.talks, props.JobTypeEnum);
 
   return (
     <ResumeSection title={t('Talks')}>

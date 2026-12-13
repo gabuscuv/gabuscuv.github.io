@@ -12,7 +12,7 @@ import {
   OnGoingValue,
 } from '@/src/utils/dates';
 import {getWorkEntriesHeader, selectExperience} from '@/src/utils/resumeUtils';
-import {TitleHeader} from './TitleHeaderComponent';
+import {TitleHeader} from './layout/TitleHeaderComponent';
 
 export function WorkExperience(props: {
   locale: string;
