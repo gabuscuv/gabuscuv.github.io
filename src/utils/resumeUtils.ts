@@ -354,7 +354,7 @@ export function selectProjects(
 
   const matchingProjects =
     role === JobTypeEnum.All
-      ? visibleProjects
+      ? visibleProjects.filter(e => e.projecttype !== 'Game')
       : visibleProjects
           .map(project => ({
             project,
