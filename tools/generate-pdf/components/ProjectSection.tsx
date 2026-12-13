@@ -1,18 +1,13 @@
 import {View, Text, StyleSheet, Link} from '@react-pdf/renderer';
 
-import {
-  getProjectEntriesHeader,
-  Locale,
-  ProjectSelection,
-} from '@/src/utils/resumeUtils';
+import {ProjectSelection} from '@/src/utils/resumeUtils';
 import {techStack} from '@/src/data/techStack';
-import {_Translator} from 'use-intl/core';
+import {CommonSection} from './layout/CommonBox';
+import {ReactElement} from 'react';
 
 type ProjectSectionProps = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  t: _Translator<Record<string, any>>;
+  title: ReactElement | string;
   projects: ProjectSelection;
-  locale: Locale;
   maxProjects?: number;
   includeHidden?: boolean;
 };
@@ -66,19 +61,9 @@ const styles = StyleSheet.create({
   },
 });
 
-export function ProjectSection({t, locale, projects}: ProjectSectionProps) {
+export function ProjectSection({title, projects}: ProjectSectionProps) {
   return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>
-        {getProjectEntriesHeader(t, projects)} -{' '}
-        <Link
-          src={`https://gabuscuv.dev/${locale}/Projects`}
-          style={styles.sectionLink}
-        >
-          More Information
-        </Link>
-      </Text>
-
+    <CommonSection title={title}>
       {projects.projects.map(project => (
         <View key={project.id} style={styles.project} wrap={false}>
           <View style={styles.heading}>
@@ -106,6 +91,6 @@ export function ProjectSection({t, locale, projects}: ProjectSectionProps) {
           )}
         </View>
       ))}
-    </View>
+    </CommonSection>
   );
 }

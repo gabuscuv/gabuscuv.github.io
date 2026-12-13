@@ -2,12 +2,17 @@ import {TalksType} from '@/src/data/resume/types';
 import {View, Text, Link} from '@react-pdf/renderer';
 import {styles} from '../../commonStyle';
 import {getFormatYear} from '@/src/utils/dates';
+import {CommonSection} from './layout/CommonBox';
 
-export function TalksSection({items}: {items: Array<TalksType>}) {
+export function TalksSection({
+  title,
+  items,
+}: {
+  title: string;
+  items: Array<TalksType>;
+}) {
   return (
-    <View>
-      <Text style={styles.sectionTitle}>Talks & Presentations</Text>
-
+    <CommonSection title={title} >
       {items.map((item, index) => (
         <View
           key={`${item.Title}-${index}`}
@@ -33,6 +38,6 @@ export function TalksSection({items}: {items: Array<TalksType>}) {
           </View>
         </View>
       ))}
-    </View>
+    </CommonSection>
   );
 }

@@ -17,14 +17,15 @@
     "Coding Experience": "Coding Experience",
     "Education": "Education",
     "Certificates": "Certificates",
-    "Talks": "Talks",
+    "Talks": "Talks & Presentations",
     "CurrentView": "Your current view is as :",
     "TechExperience": "Some Tech Experiences",
     "Download": "Download Resume",
     "ChangeProfile": "Change Tech Profile",
     "JobPositions": "Job Positions",
     "Companies": "Companies",
-    "of": "of"
+    "of": "of",
+    "MoreInfo": "More Information"
   },
   "Projects": {
     "gameProjects": {

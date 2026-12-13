@@ -1,12 +1,20 @@
 import {EducationType} from '@/src/data/resume/types';
 import {View, Text} from '@react-pdf/renderer';
 import {styles} from '../../commonStyle';
+import {Locale} from '@/tools/generate-cv';
+import {CommonSection} from './layout/CommonBox';
 
-export function EducationSection({items}: {items: EducationType[]}) {
+export function EducationSection({
+  locale,
+  title,
+  items,
+}: {
+  locale: Locale;
+  title: string;
+  items: EducationType[];
+}) {
   return (
-    <View>
-      <Text style={styles.sectionTitle}>Education</Text>
-
+    <CommonSection title={title}>
       {items.map((item, index) => (
         <View
           key={`${item.Title}-${index}`}
@@ -35,6 +43,6 @@ export function EducationSection({items}: {items: EducationType[]}) {
           )}
         </View>
       ))}
-    </View>
+    </CommonSection>
   );
 }

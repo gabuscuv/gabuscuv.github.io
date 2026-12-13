@@ -16,7 +16,7 @@
     "Coding Experience": "Experiencia Programando",
     "Education": "Educacion",
     "Certificates": "Certificados",
-    "Talks": "Charlas",
+    "Talks": "Charlas & Presentaciones",
     "CurrentView": "Su vista actual es la siguiente:",
     "TechExperience": "Algunas experiencias tecnológicas",
     "OnGoing": "En curso",
@@ -24,7 +24,8 @@
     "Companies": "Compañías",
     "Download": "Descargar Currículum",
     "JobPositions": "Puestos de trabajo",
-    "of": "de"
+    "of": "de",
+    "MoreInfo": "Más información"
   },
   "Projects": {
     "gameProjects": {

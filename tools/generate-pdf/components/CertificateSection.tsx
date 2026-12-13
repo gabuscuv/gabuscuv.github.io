@@ -2,16 +2,17 @@ import {ResumeType} from '@/src/data/resume/types';
 import {View, Text, Link} from '@react-pdf/renderer';
 import {styles} from '../../commonStyle';
 import {getFormatYear} from '@/src/utils/dates';
+import {CommonSection} from './layout/CommonBox';
 
 export function CertificateSection({
+  title,
   items,
 }: {
+  title: string;
   items: ResumeType['Certificate'];
 }) {
   return (
-    <View>
-      <Text style={styles.sectionTitle}>Certificates</Text>
-
+    <CommonSection title={title}>
       {items.map((item, index) => (
         <View
           key={`${item.Title}-${index}`}
@@ -35,6 +36,6 @@ export function CertificateSection({
           </Text>
         </View>
       ))}
-    </View>
+    </CommonSection>
   );
 }

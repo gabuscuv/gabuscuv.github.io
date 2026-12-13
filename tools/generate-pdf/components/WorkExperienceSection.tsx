@@ -1,23 +1,21 @@
 import {Link, StyleSheet, Text, View} from '@react-pdf/renderer';
 import type {_Translator} from 'use-intl/core';
-import {JobTypeEnum, type JobsType} from '@/src/data/resume/types';
+import {type JobsType} from '@/src/data/resume/types';
 import {techStack} from '@/src/data/techStack';
 import {
   getYearLapse,
   getYearsMonthRange,
   OnGoingValue,
 } from '@/src/utils/dates';
-import {
-  type ExperienceSelection,
-  getWorkEntriesHeader,
-  Locale,
-} from '@/src/utils/resumeUtils';
+import {type ExperienceSelection, Locale} from '@/src/utils/resumeUtils';
+import {CommonSection} from './layout/CommonBox';
+import {ReactElement} from 'react';
 
 type WorkExperienceSectionProps = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   t: _Translator<Record<string, any>>;
   locale: Locale;
-  role: JobTypeEnum;
+  title: ReactElement;
   experience: ExperienceSelection;
 };
 
@@ -101,6 +99,7 @@ const styles = StyleSheet.create({
 export function WorkExperienceSection({
   t,
   locale,
+  title,
   experience,
 }: WorkExperienceSectionProps) {
   // Selection, filtering, ranking and position limits are handled
@@ -116,17 +115,7 @@ export function WorkExperienceSection({
   );
 
   return (
-    <View>
-      <Text style={styles.sectionTitle}>
-        {getWorkEntriesHeader(t, experience.summary)} -{' '}
-        <Link
-          src={`https://gabuscuv.dev/${locale}/Resume`}
-          style={styles.sectionLink}
-        >
-          More Information
-        </Link>
-      </Text>
-
+    <CommonSection title={title}>
       {companies.map(company => (
         <View
           key={`${company.Title}-${company.StartDate}`}
@@ -171,7 +160,7 @@ export function WorkExperienceSection({
           ))}
         </View>
       ))}
-    </View>
+    </CommonSection>
   );
 }
 
