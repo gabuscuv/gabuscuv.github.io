@@ -10,6 +10,7 @@ import {
 import {type ExperienceSelection, Locale} from '@/src/utils/resumeUtils';
 import {CommonSection} from './layout/CommonBox';
 import {ReactElement} from 'react';
+import {ItemHeader} from './layout/ItemHeader';
 
 type WorkExperienceSectionProps = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -116,46 +117,31 @@ export function WorkExperienceSection({
 
   return (
     <CommonSection title={title}>
-      {companies.map(company => (
-        <View
-          key={`${company.Title}-${company.StartDate}`}
-          style={styles.company}
-        >
+      {companies.map(item => (
+        <View key={`${item.Title}-${item.StartDate}`} style={styles.company}>
           <View style={styles.companyHeading}>
-            {company.Url ? (
-              <Link src={company.Url} style={styles.companyName}>
-                {company.Title}
-              </Link>
-            ) : (
-              <Text style={styles.companyName}>{company.Title}</Text>
-            )}
-
-            <Text style={styles.location}>{company.Location}</Text>
+            <ItemHeader title={item.Title} url={item.Url} />
+            <Text style={styles.location}>{item.Location}</Text>
           </View>
 
           <Text style={styles.dates}>
-            {getYearsMonthRange(
-              locale,
-              company.StartDate,
-              company.EndDate,
-              ongoing,
-            )}
+            {getYearsMonthRange(locale, item.StartDate, item.EndDate, ongoing)}
 
             {
               <>
                 {' · '}
-                {getDuration(company.StartDate, company.EndDate)}
+                {getDuration(item.StartDate, item.EndDate)}
               </>
             }
           </Text>
 
-          {company.Jobs.map(job => (
+          {item.Jobs.map(job => (
             <JobEntry
               key={`${job.Title}-${job.StartDate}`}
               job={job}
               locale={locale}
               ongoing={ongoing}
-              showDuration={company.Jobs.length > 1}
+              showDuration={item.Jobs.length > 1}
             />
           ))}
         </View>

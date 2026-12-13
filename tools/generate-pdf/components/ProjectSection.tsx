@@ -1,9 +1,9 @@
-import {View, Text, StyleSheet, Link} from '@react-pdf/renderer';
-
+import {View, Text, StyleSheet} from '@react-pdf/renderer';
 import {ProjectSelection} from '@/src/utils/resumeUtils';
 import {techStack} from '@/src/data/techStack';
 import {CommonSection} from './layout/CommonBox';
 import {ReactElement} from 'react';
+import {ItemHeader} from './layout/ItemHeader';
 
 type ProjectSectionProps = {
   title: ReactElement | string;
@@ -64,27 +64,18 @@ const styles = StyleSheet.create({
 export function ProjectSection({title, projects}: ProjectSectionProps) {
   return (
     <CommonSection title={title}>
-      {projects.projects.map(project => (
-        <View key={project.id} style={styles.project} wrap={false}>
+      {projects.projects.map(item => (
+        <View key={item.id} style={styles.project} wrap={false}>
           <View style={styles.heading}>
-            {project.url ? (
-              <Link style={styles.title} src={project.url}>
-                {project.name}
-              </Link>
-            ) : (
-              <Text style={styles.title}>{project.name}</Text>
-            )}
-
-            <Text style={styles.year}>{project.year}</Text>
+            <ItemHeader title={item.name} url={item.url} />
+            <Text style={styles.year}>{item.year}</Text>
           </View>
 
-          {project.summary && (
-            <Text style={styles.summary}>{project.summary}</Text>
-          )}
+          {item.summary && <Text style={styles.summary}>{item.summary}</Text>}
 
-          {project.techStack.length > 0 && (
+          {item.techStack.length > 0 && (
             <Text style={styles.technologies}>
-              {project.techStack
+              {item.techStack
                 .map(tech => techStack[tech]?.fullName ?? tech)
                 .join(' · ')}
             </Text>
